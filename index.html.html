@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="봉브로스 견적" />
+  <title>봉브로스 견적</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding-bottom: 110px;
+      overscroll-behavior-y: none;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid #1e293b;
+      padding: 14px 16px;
+    }
+    .container { max-width: 640px; margin: 0 auto; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; }
+    .title-row { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #fbbf24; }
+    h1 { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
+    .sub-info { margin: 3px 0 0; font-size: 11px; color: #94a3b8; }
+    .btn-reset {
+      font-size: 12px; padding: 6px 12px; border-radius: 8px;
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155; cursor: pointer;
+    }
+    main { max-width: 640px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-title { margin: 0; font-size: 14px; font-weight: 700; color: #fbbf24; }
+    .card-title-white { margin: 0; font-size: 14px; font-weight: 700; color: #ffffff; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .grid-maker { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .grid-extra { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; }
+    label.field-lbl { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+    input[type="text"], input[type="tel"], input[type="number"], select {
+      width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+      padding: 10px 11px; font-size: 13px; color: #fff; outline: none;
+    }
+    select { font-weight: 600; }
+    input:focus, select:focus { border-color: #fbbf24; }
+    .btn-opt {
+      padding: 9px 8px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      border: 1px solid #334155; background: #0f172a; color: #cbd5e1; cursor: pointer; text-align: center;
+    }
+    .btn-opt.active {
+      background: #f59e0b; color: #090d16; border-color: #fbbf24;
+    }
+    .btn-maker {
+      padding: 10px 6px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      border: 1px solid #334155; background: #0f172a; color: #cbd5e1; cursor: pointer; text-align: center;
+    }
+    .btn-maker.active {
+      background: rgba(245, 158, 11, 0.22); border-color: #fbbf24; color: #fcd34d;
+    }
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+      background: #1e293b; padding: 6px; border-radius: 14px; border: 1px solid #334155;
+    }
+    .tab-btn {
+      padding: 10px 6px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      border: none; background: transparent; color: #cbd5e1; cursor: pointer;
+    }
+    .tab-btn.active { background: #f59e0b; color: #090d16; }
+    .model-card {
+      padding: 13px; border-radius: 12px; border: 1px solid #334155;
+      background: rgba(15, 23, 42, 0.9); cursor: pointer; margin-bottom: 8px;
+    }
+    .model-card.active {
+      background: rgba(245, 158, 11, 0.15); border-color: #fbbf24;
+    }
+    .model-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .model-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .model-card.active .model-name { color: #fcd34d; }
+    .model-price { font-size: 15px; font-weight: 800; color: #fbbf24; white-space: nowrap; }
+    .model-specs { margin: 6px 0 0; padding: 0; list-style: none; font-size: 11px; color: #cbd5e1; line-height: 1.5; }
+    .chk-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155; cursor: pointer;
+    }
+    .chk-row.inf { background: rgba(120, 53, 15, 0.25); border-color: rgba(245, 158, 11, 0.45); }
+    .chk-row.disabled-opt { opacity: 0.4; pointer-events: none; }
+    .chk-title { font-size: 12px; font-weight: 700; color: #fff; }
+    .chk-row.inf .chk-title { color: #fcd34d; }
+    .chk-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .chk-right { display: flex; align-items: center; gap: 8px; }
+    .chk-price { font-size: 12px; font-weight: 700; color: #fbbf24; }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: #f59e0b; }
+    .preview-box {
+      background: #020617; border: 1px solid #1e293b; border-radius: 12px;
+      padding: 12px; font-size: 12px; color: #e2e8f0; white-space: pre-wrap; line-height: 1.55; margin: 0;
+    }
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(15, 23, 42, 0.97); border-top: 1px solid #1e293b; padding: 12px 16px;
+    }
+    .bottom-inner { max-width: 640px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .total-lbl { font-size: 11px; color: #94a3b8; }
+    .total-val { font-size: 22px; font-weight: 800; color: #fbbf24; }
+    .btn-group { display: flex; gap: 6px; }
+    .btn-sms {
+      padding: 12px 14px; border-radius: 12px; background: #10b981; color: #052e16;
+      font-weight: 800; font-size: 13px; border: none; cursor: pointer; white-space: nowrap;
+    }
+    .btn-copy {
+      padding: 12px 12px; border-radius: 12px; background: #334155; color: #f8fafc;
+      font-weight: 700; font-size: 13px; border: 1px solid #475569; cursor: pointer; white-space: nowrap;
+    }
+    .toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 50;
+      background: #10b981; color: #052e16; font-weight: 700; font-size: 12px;
+      padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .hidden { display: none !important; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: #334155; color: #fcd34d; }
+    .auto-box {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .notice { font-size: 11px; color: #94a3b8; background: rgba(15, 23, 42, 0.85); padding: 8px 10px; border-radius: 8px; margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div>
+        <div class="title-row">
+          <span class="dot"></span>
+          <h1>봉브로스 견적</h1>
+        </div>
+        <p class="sub-info">수원시 영통구 신원로 263-6 1층 · 010-5771-1287</p>
+      </div>
+      <button type="button" class="btn-reset" onclick="resetAll()">초기화</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 예약자 및 차량 정보 -->
+    <section class="card">
+      <h2 class="card-title">1. 예약자 및 차량 정보</h2>
+      <div class="grid-2">
+        <div>
+          <label class="field-lbl">예약자 성함</label>
+          <input type="text" id="customerName" oninput="renderSummary()" placeholder="예: 홍길동" />
+        </div>
+        <div>
+          <label class="field-lbl">연락처</label>
+          <input type="tel" id="customerPhone" oninput="formatPhone(this); renderSummary()" placeholder="010-0000-0000" maxlength="13" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="field-lbl">차종 (직접입력)</label>
+          <input type="text" id="carModel" oninput="renderSummary()" placeholder="차종 선택 시 자동입력" />
+        </div>
+        <div>
+          <label class="field-lbl">연식</label>
+          <input type="text" id="carYear" oninput="renderSummary()" placeholder="예: 2018년식" />
+        </div>
+      </div>
+      <div>
+        <label class="field-lbl">현재 차량 네비 사양</label>
+        <div class="grid-3">
+          <button type="button" class="btn-opt navi-btn active" data-val="순정오디오" onclick="setNaviSpec('순정오디오')">순정오디오</button>
+          <button type="button" class="btn-opt navi-btn" data-val="사제네비" onclick="setNaviSpec('사제네비')">사제네비</button>
+          <button type="button" class="btn-opt navi-btn" data-val="순정네비" onclick="setNaviSpec('순정네비')">순정네비(캔버스추가)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 카테고리 탭 -->
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="cat-general" onclick="setCategory('general')">국산·수입 올인원</button>
+      <button type="button" class="tab-btn" id="cat-special" onclick="setCategory('special')">올뉴K7·IG·스팅어</button>
+      <button type="button" class="tab-btn" id="cat-remote" onclick="setCategory('remote')">원격시동 (마이키)</button>
+    </div>
+
+    <!-- [A] 일반 국산·수입 올인원 -->
+    <div id="panel-general" style="display:flex; flex-direction:column; gap:16px;">
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 class="card-title-white">2. 제조사 및 차종 선택 (마감재 자동적용)</h3>
+          <span id="makerBadge" class="badge">현대</span>
+        </div>
+
+        <div class="grid-maker">
+          <button type="button" class="btn-maker active" id="maker-hyundai" onclick="setMaker('hyundai')">현대</button>
+          <button type="button" class="btn-maker" id="maker-kia" onclick="setMaker('kia')">기아</button>
+          <button type="button" class="btn-maker" id="maker-chevy" onclick="setMaker('chevy')">쉐보레</button>
+          <button type="button" class="btn-maker" id="maker-ssangyong" onclick="setMaker('ssangyong')">쌍용</button>
+          <button type="button" class="btn-maker" id="maker-samsung" onclick="setMaker('samsung')">삼성</button>
+          <button type="button" class="btn-maker" id="maker-vw" onclick="setMaker('vw')">폭스바겐</button>
+          <button type="button" class="btn-maker" id="maker-jeep" onclick="setMaker('jeep')">지프</button>
+          <button type="button" class="btn-maker" id="maker-toyota" onclick="setMaker('toyota')">도요타</button>
+          <button type="button" class="btn-maker" id="maker-honda" onclick="setMaker('honda')">혼다</button>
+        </div>
+
+        <div>
+          <label class="field-lbl">차종 선택 (마감재 리스트 자동 매칭)</label>
+          <select id="carTrimSelect" onchange="onSelectCarTrim()"></select>
+        </div>
+
+
+
+        <div>
+          <label class="field-lbl">차량 장착 규격 (차종 선택 시 자동 전환 / 수동 변경 가능)</label>
+          <div class="grid-2">
+            <button type="button" class="btn-opt active" id="mount-9" onclick="setMountSize('9')">9인치 장착 차량</button>
+            <button type="button" class="btn-opt" id="mount-10" onclick="setMountSize('10')">10인치 장착 차량</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title-white">3. 올인원 기종 선택</h3>
+        <div class="grid-3">
+          <button type="button" class="btn-opt active" id="scr-base" onclick="setScreenFilter('base')">9~10.36인치</button>
+          <button type="button" class="btn-opt" id="scr-12.3" onclick="setScreenFilter('12.3')">12.3인치</button>
+          <button type="button" class="btn-opt" id="scr-13.3" onclick="setScreenFilter('13.3')">13.3 / 14.6인치</button>
+        </div>
+        <div id="generalModelList"></div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title-white">4. 추가 시공 옵션</h3>
+        <label class="chk-row" id="optRearRow">
+          <div>
+            <div class="chk-title">AHD 후방카메라 추가 / 교체</div>
+            <div class="chk-sub">기존 후방카메라 연동 시 추가금 없음</div>
+          </div>
+          <div class="chk-right">
+            <span id="optRearPriceLabel" class="chk-price">+10만원</span>
+            <input type="checkbox" id="optRear" onchange="renderSummary()" />
+          </div>
+        </label>
+
+        <label class="chk-row">
+          <div>
+            <div class="chk-title">녹투아(Noctua) 사제 쿨러 교체</div>
+            <div class="chk-sub">기본 쿨러 교체 · 소음 및 발열 쿨링 효과</div>
+          </div>
+          <div class="chk-right">
+            <span class="chk-price">+6만원</span>
+            <input type="checkbox" id="optCooler" onchange="renderSummary()" />
+          </div>
+        </label>
+
+        <label class="chk-row">
+          <div>
+            <div class="chk-title">360 3D 어라운드뷰 시공</div>
+            <div class="chk-sub">알파프로, 두두7 제품만 가능</div>
+          </div>
+          <div class="chk-right">
+            <span id="optAroundPriceLabel" class="chk-price">+70만원</span>
+            <input type="checkbox" id="optAround" onchange="toggleAroundView()" />
+          </div>
+        </label>
+
+        <label id="optInfinityWrapper" class="chk-row inf hidden">
+          <div>
+            <div class="chk-title">[쌍용 전용] 인피니티 오디오 자출 작업</div>
+            <div class="chk-sub">인피니티 순정 앰프 사양 차량 자출 개조</div>
+          </div>
+          <div class="chk-right">
+            <span class="chk-price">+15만원</span>
+            <input type="checkbox" id="optInfinity" onchange="renderSummary()" />
+          </div>
+        </label>
+
+        <label id="optRemoteLinkWrapper" class="chk-row inf hidden">
+          <div>
+            <div id="optRemoteLinkTitle" class="chk-title">[순정네비 전용] 블루링크(순정원격시동) 연동</div>
+            <div class="chk-sub">순정네비 선택 차량 순정원격시동 연동 작업</div>
+          </div>
+          <div class="chk-right">
+            <span class="chk-price">+15만원</span>
+            <input type="checkbox" id="optRemoteLink" onchange="renderSummary()" />
+          </div>
+        </label>
+      </section>
+    </div>
+
+    <!-- [B] 올뉴K7 · 그랜저IG · 스팅어 -->
+    <div id="panel-special" class="hidden" style="flex-direction:column; gap:16px;">
+      <section class="card">
+        <h3 class="card-title-white">2. 올뉴K7 · 그랜저IG · 스팅어 사양</h3>
+        <div class="grid-2">
+          <button type="button" class="btn-maker active" id="sp-normal" onclick="setSpecialTrim('normal')" style="text-align:left; padding:10px;">
+            <div>일반형 차량</div>
+            <div style="font-size:10px; font-weight:400; opacity:0.8; margin-top:2px;">기본 사양 기준</div>
+          </button>
+          <button type="button" class="btn-maker" id="sp-full" onclick="setSpecialTrim('full')" style="text-align:left; padding:10px;">
+            <div>블루링크 · UVO / 풀옵션</div>
+            <div style="font-size:10px; font-weight:400; opacity:0.8; margin-top:2px;">인터페이스·하단오디오 (+26만)</div>
+          </button>
+        </div>
+        <p class="notice">※ 작업시간 약 3~4시간 소요 · 국내인증 카나로 제품 (전제품 1년 / DUDU7 2년 무상 AS)</p>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title-white">3. 전용 올인원 기종 선택</h3>
+        <div id="specialModelList"></div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title-white">4. 추가 시공 옵션</h3>
+        <label class="chk-row" id="spOptRearRow">
+          <div>
+            <div class="chk-title">AHD 후방카메라 추가 / 교체</div>
+            <div class="chk-sub">기존 후방카메라 연동 시 추가금 없음</div>
+          </div>
+          <div class="chk-right">
+            <span class="chk-price">+12만원</span>
+            <input type="checkbox" id="spOptRear" onchange="renderSummary()" />
+          </div>
+        </label>
+
+        <label class="chk-row">
+          <div>
+            <div class="chk-title">녹투아(Noctua) 사제 쿨러 교체</div>
+            <div class="chk-sub">기본 쿨러 교체 · 소음 및 발열 쿨링 효과</div>
+          </div>
+          <div class="chk-right">
+            <span class="chk-price">+6만원</span>
+            <input type="checkbox" id="spOptCooler" onchange="renderSummary()" />
+          </div>
+        </label>
+
+        <label class="chk-row">
+          <div>
+            <div class="chk-title">360 3D 어라운드뷰 시공</div>
+            <div class="chk-sub">알파프로, 두두7 제품만 가능</div>
+          </div>
+          <div class="chk-right">
+            <span class="chk-price">+75만원</span>
+            <input type="checkbox" id="spOptAround" onchange="toggleSpecialAroundView()" />
+          </div>
+        </label>
+      </section>
+    </div>
+
+    <!-- [C] 원격시동 (마이키) -->
+    <div id="panel-remote" class="hidden" style="flex-direction:column; gap:16px;">
+      <section class="card">
+        <h3 class="card-title-white">2. 차량 제조사 및 결제 방식 선택</h3>
+        <div class="grid-2" style="margin-bottom:4px;">
+          <button type="button" class="btn-opt active" id="rmaker-hk" onclick="setRemoteMaker('hk')">현대 · 기아 (24 / 48만)</button>
+          <button type="button" class="btn-opt" id="rmaker-ssangyong" onclick="setRemoteMaker('ssangyong')">쌍용 (28 / 52만)</button>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn-opt active" id="pay-cash" onclick="setPayType('cash')">현금가 기준</button>
+          <button type="button" class="btn-opt" id="pay-card" onclick="setPayType('card')">카드가 기준</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title-white">3. 마이키 원격시동 상품 (장착비 포함)</h3>
+        <div id="remoteModelList"></div>
+      </section>
+    </div>
+
+
+
+    <!-- 견적서 미리보기 -->
+    <section class="card" style="background:#0f172a;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="card-title">고객 발송용 견적서 미리보기</span>
+        <span style="font-size:11px; color:#94a3b8;">카톡·문자 바로 붙여넣기</span>
+      </div>
+      <pre id="quotePreview" class="preview-box"></pre>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div>
+        <div class="total-lbl">최종 시공 견적 합계</div>
+        <div id="totalPriceDisplay" class="total-val">380,000원</div>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-copy" onclick="copyQuote()">복사</button>
+        <button type="button" class="btn-sms" onclick="sendSms()">문자 보내기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">견적서가 클립보드에 복사되었습니다!</div>
+
+  <script>
+    var carTrimDB = {
+      hyundai: [
+        { name: '직접 선택 안함', year: '', price: 3.5, size: '9', can: '' },
+        { name: '베라크루즈 (오디오)', year: '06~13', price: 5, size: '9', can: 'X' },
+        { name: '베라크루즈 (모젠/튜익스)', year: '14~16', price: 5, size: '9', can: 'O' },
+        { name: 'NF쏘나타', year: '04~07', price: 5, size: '9', can: 'X' },
+        { name: 'NF트랜스폼', year: '07~09', price: 5, size: '9', can: 'X' },
+        { name: 'YF쏘나타 (고급)', year: '09~14', price: 5, size: '9', can: '△' },
+        { name: 'LF쏘나타', year: '14~17', price: 5, size: '9', can: '△' },
+        { name: '쏘나타 뉴라이즈', year: '17~19', price: 5, size: '9', can: '△' },
+        { name: '쏘나타 DN8 (10")', year: '20~', price: 5, size: '10', can: '△' },
+        { name: '싼타페 CM', year: '05~12', price: 5, size: '9', can: 'X' },
+        { name: '싼타페 DM / 더프라임', year: '12~18', price: 3.5, size: '9', can: '△' },
+        { name: '싼타페 TM (10")', year: '18~20', price: 5, size: '10', can: '△' },
+        { name: '아반떼 HD', year: '06~10', price: 5, size: '9', can: 'X' },
+        { name: '아반떼 MD', year: '10~13', price: 3.5, size: '9', can: '△' },
+        { name: '뉴아반떼 MD', year: '13~15', price: 3.5, size: '9', can: '△' },
+        { name: '아반떼 AD', year: '15~18', price: 3.5, size: '9', can: '△' },
+        { name: '더뉴아반떼 AD', year: '18~20', price: 5, size: '9', can: '△' },
+        { name: '아반떼 CN7', year: '20~', price: 5, size: '9', can: '△' },
+        { name: '투싼 구형 (10")', year: '04~09', price: 5, size: '10', can: 'X' },
+        { name: '투싼 ix (10")', year: '09~13', price: 3.5, size: '10', can: '△' },
+        { name: '올뉴투싼', year: '15~18', price: 5, size: '9', can: '△' },
+        { name: '올뉴투싼 TL', year: '19~20', price: 5, size: '9', can: '△' },
+        { name: '투싼 NX4 (10")', year: '20~', price: 5, size: '10', can: '△' },
+        { name: 'i30 구형', year: '07~11', price: 5, size: '9', can: 'X' },
+        { name: 'i30 GD', year: '11~15', price: 5, size: '9', can: '△' },
+        { name: 'i30 PD', year: '18+', price: 5, size: '9', can: '△' },
+        { name: 'i40', year: '', price: 3.5, size: '9', can: '△' },
+        { name: '그랜저 HG', year: '10~17', price: 5, size: '9', can: 'O', forceCan: true },
+        { name: '그랜저 IG (전용 별도가격 탭 이동)', year: '18~22', price: 0, size: '9', can: '전용', isSpecial: true },
+        { name: '베뉴', year: '19~', price: 5, size: '9', can: '△' },
+        { name: '벨로스터', year: '11~14', price: 5, size: '9', can: 'O' },
+        { name: '그랜드 스타렉스', year: '07~17', price: 5, size: '9', can: 'X', isVan: true },
+        { name: '더뉴그랜드 스타렉스', year: '17~21', price: 5, size: '9', can: 'X', isVan: true },
+        { name: '스타렉스 어반', year: '19+', price: 5, size: '9', can: 'X', isVan: true },
+        { name: '엑센트', year: '10~19', price: 5, size: '9', can: 'X' },
+        { name: '아이오닉', year: '16~19', price: 5, size: '9', can: 'O' },
+        { name: '코나 (10")', year: '17~', price: 5, size: '10', can: '△' },
+        { name: '쏠라티', year: '15+', price: 5, size: '9', can: '△' },
+        { name: '포터2 (9"/10" 연장선 0.5)', year: '04~', price: 5, size: '9', can: 'X', isTruck: true },
+        { name: '스타리아 (10")', year: '21~', price: 5, size: '10', can: '△', isVan: true },
+        { name: '캐스퍼', year: '21~', price: 5, size: '9', can: '△' }
+      ],
+      kia: [
+        { name: '직접 선택 안함', year: '', price: 3.5, size: '9', can: '' },
+        { name: '모하비', year: '07~16', price: 5, size: '9', can: '△' },
+        { name: '더뉴 모하비 (10")', year: '16~19', price: 5, size: '10', can: '△', extraCost: 2 },
+        { name: 'K3 구형', year: '12~17', price: 3.5, size: '9', can: '△' },
+        { name: 'K3 신형', year: '18~21', price: 5, size: '9', can: '△' },
+        { name: 'K5 1세대', year: '10~13', price: 3.5, size: '9', can: '△' },
+        { name: '더 뉴 K5 1.5세대', year: '13~15', price: 3.5, size: '9', can: '△' },
+        { name: '올 뉴 K5 (10") 2세대', year: '15~19', price: 3.5, size: '10', can: '△' },
+        { name: 'K5 (10") 3세대', year: '19~', price: 3.5, size: '10', can: '△' },
+        { name: 'K7', year: '09~11', price: 5, size: '9', can: 'O', forceCan: true },
+        { name: '더프레스티지 K7', year: '11~12', price: 5, size: '9', can: 'O', forceCan: true },
+        { name: '더 뉴 K7', year: '12~16', price: 5, size: '9', can: 'O', forceCan: true },
+        { name: '올뉴 K7 (전용 별도가격 탭 이동)', year: '16~19', price: 0, size: '9', can: '전용', isSpecial: true },
+        { name: '뉴스포티지 (실버)', year: '04~07', price: 5, size: '9', can: '△' },
+        { name: '뉴스포티지', year: '08~10', price: 5, size: '9', can: 'X' },
+        { name: '스포티지R', year: '10~13', price: 3.5, size: '9', can: '△' },
+        { name: '스포티지QL', year: '15~18', price: 5, size: '9', can: '△' },
+        { name: '스포티지 더볼드', year: '18+', price: 5, size: '9', can: '△' },
+        { name: '스포티지 NQ5 (10")', year: '21~', price: 5, size: '10', can: '△' },
+        { name: '뉴쏘렌토', year: '06~09', price: 5, size: '9', can: 'X' },
+        { name: '쏘렌토R (10")', year: '09~12', price: 5, size: '10', can: '△' },
+        { name: '뉴쏘렌토R', year: '12~14', price: 5, size: '9', can: '△' },
+        { name: '올뉴쏘렌토 (10")', year: '14~17', price: 3.5, size: '10', can: 'O', forceCan: true },
+        { name: '더뉴쏘렌토 (10")', year: '17~20', price: 3.5, size: '10', can: 'O', forceCan: true },
+        { name: '뉴모닝', year: '08~10', price: 5, size: '9', can: 'X' },
+        { name: '올뉴모닝', year: '11~16', price: 5, size: '9', can: 'X' },
+        { name: '올뉴모닝 JA', year: '17~20', price: 5, size: '9', can: 'X' },
+        { name: '그랜드카니발', year: '05~10', price: 5, size: '9', can: 'X', isVan: true },
+        { name: '올 뉴 카니발', year: '14~18', price: 5, size: '9', can: 'O', isVan: true, forceCan: true },
+        { name: '더 뉴 카니발', year: '18~20', price: 5, size: '9', can: 'O', isVan: true, forceCan: true },
+        { name: '레이', year: '11~17', price: 5, size: '9', can: 'X' },
+        { name: '더뉴레이 (AUX확인)', year: '17~', price: 5, size: '9', can: '△' },
+        { name: '뉴카렌스', year: '06~13', price: 5, size: '9', can: 'X' },
+        { name: '올뉴카렌스', year: '13~16', price: 5, size: '9', can: '△' },
+        { name: '니로', year: '16~19', price: 5, size: '9', can: '△' },
+        { name: '쏘울', year: '08~13', price: 5, size: '9', can: 'X' },
+        { name: '올뉴쏘울', year: '14~18', price: 5, size: '9', can: '△' },
+        { name: '쏘울부스터', year: '19~20', price: 5, size: '9', can: '△' },
+        { name: '쎄라토', year: '03~06', price: 5, size: '9', can: 'X' },
+        { name: '스토닉', year: '17~20', price: 5, size: '9', can: 'X' },
+        { name: '포르테', year: '08~13', price: 5, size: '9', can: 'X' },
+        { name: '올뉴프라이드', year: '11~15', price: 5, size: '9', can: 'X' },
+        { name: '더뉴프라이드', year: '15+', price: 5, size: '9', can: 'X' },
+        { name: '셀토스 (10")', year: '20+', price: 5, size: '10', can: 'X' },
+        { name: '오피러스', year: '06~09', price: 5, size: '9', can: 'X', extraCost: 2, rearPrice: 12, aroundPrice: 75 },
+        { name: '봉고3 (9"/10" 연장선 0.5)', year: '04~22', price: 5, size: '9', can: 'X', isTruck: true },
+        { name: '쏘렌토 MQ4', year: '20~', price: 5, size: '9', can: '△' }
+      ],
+      chevy: [
+        { name: '말리부', year: '11~16', price: 3.5, size: '9', can: 'O' },
+        { name: '말리부 (버튼마감제)', year: '11~16', price: 7, size: '9', can: 'O' },
+        { name: '올뉴말리부 (버튼형/8"캔6)', year: '16~', price: 7, size: '9', can: 'O' },
+        { name: '마티즈 스파크', year: '11~15', price: 3.5, size: '9', can: '△' },
+        { name: '더 넥스트스파크', year: '15~', price: 3.5, size: '9', can: 'O' },
+        { name: '윈스톰 (구형)', year: '06~10', price: 5, size: '9', can: 'O' },
+        { name: '윈스톰 맥스', year: '08~13', price: 5, size: '9', can: 'O' },
+        { name: '캡티바 (10")', year: '11~15', price: 3.5, size: '10', can: 'O' },
+        { name: '크루즈 라세티프리미어', year: '11~14', price: 3.5, size: '9', can: 'O' },
+        { name: '어메이징 크루즈', year: '15~17', price: 3.5, size: '9', can: 'O' },
+        { name: '올뉴크루즈', year: '17~', price: 5, size: '9', can: 'O' },
+        { name: '아베오', year: '11~16', price: 3.5, size: '9', can: 'O' },
+        { name: '트랙스 구형', year: '13~16', price: 3.5, size: '9', can: 'O' },
+        { name: '더뉴트랙스', year: '16~', price: 3.5, size: '9', can: 'O' },
+        { name: '올란도 9" (옵션-연장배선)', year: '11~18', price: 7, size: '9', can: 'O' },
+        { name: '알페온', year: '10~15', price: 5, size: '9', can: 'O' },
+        { name: '콜로라도', year: '19~', price: 5, size: '9', can: 'O' },
+        { name: '트레일블레이저', year: '20~', price: 3.5, size: '9', can: 'O' },
+        { name: '토스카, 윈스톰, 젠트라', year: '05~11', price: 3.5, size: '9', can: 'O' },
+        { name: '이쿼녹스 (10")', year: '18~', price: 3.5, size: '10', can: 'O' },
+      ],
+      ssangyong: [
+        { name: '코란도스포츠', year: '12~18', price: 5, size: '9', can: 'X' },
+        { name: '액티언 / 카이런', year: '05~11', price: 5, size: '9', can: 'X' },
+        { name: '코란도C', year: '11~13', price: 5, size: '9', can: 'X' },
+        { name: '뉴코란도C', year: '13~17', price: 5, size: '9', can: 'X' },
+        { name: '뷰티풀코란도', year: '19~', price: 5, size: '9', can: 'X' },
+        { name: '슈퍼/렉스턴/2', year: '07~12', price: 5, size: '9', can: 'X' },
+        { name: '렉스턴 W', year: '12~17', price: 5, size: '9', can: 'X' },
+        { name: '렉스턴스포츠 / G4 / 칸 (10")', year: '18~', price: 5, size: '10', can: 'X' },
+        { name: '티볼리', year: '15~17', price: 5, size: '9', can: 'X' },
+        { name: '베리뉴티볼리', year: '19~', price: 5, size: '9', can: 'X' },
+        { name: '코란도 투리스모', year: '13~19', price: 5, size: '9', can: 'X' },
+      ],
+      samsung: [
+        { name: 'QM3', year: '13~17', price: 3.5, size: '9', can: 'O' },
+        { name: '뉴QM3', year: '17~19', price: 3.5, size: '9', can: 'O' },
+        { name: 'QM5', year: '07~16', price: 5, size: '9', can: 'O' },
+        { name: '뉴 SM3', year: '09~14', price: 5, size: '9', can: 'O' },
+        { name: 'NEW SM5 (10")', year: '11~', price: 20, size: '10', can: '포함' },
+        { name: 'SM5 / SM7', year: '05~10', price: 5, size: '9', can: 'O' },
+        { name: 'XM3 AVN (9.7")', year: '20~', price: 25, size: '9', can: '포함' },
+        { name: 'XM3 오디오타입', year: '20~', price: 5, size: '9', can: 'O' }
+      ],
+      vw: [
+        { name: '골프6', year: '08~13', price: 5, size: '9', can: 'O' },
+        { name: '골프7 (10")', year: '13~19', price: 5, size: '10', can: 'O' },
+        { name: '더비틀', year: '12~19', price: 5, size: '9', can: 'O' },
+        { name: '티구안 / 뉴티구안', year: '07~16', price: 5, size: '9', can: 'O' },
+        { name: '티구안 2세대 (10")', year: '17~24', price: 5, size: '10', can: 'O' },
+        { name: 'CC / 뉴CC', year: '08~17', price: 5, size: '9', can: 'O' },
+        { name: '파사트', year: '07~', price: 5, size: '9', can: 'O' },
+        { name: '시로코', year: '08~17', price: 5, size: '9', can: 'O' },
+        { name: '제타', year: '08~', price: 5, size: '9', can: 'O' },
+        { name: '폴로5', year: '08~22', price: 5, size: '9', can: 'O' },
+        { name: '폴로5 (순정AVN)', year: '15~', price: 5, size: '9', can: 'O' },
+        { name: '투아렉', year: '11~15', price: 5, size: '9', can: 'X' },
+        { name: '파사트GT / 아테온 (10")', year: '17~23', price: 5, size: '10', can: 'O' },
+        { name: '10" 전용 마감제', year: '전차종', price: 5, size: '10', can: 'O' }
+      ],
+      jeep: [
+        { name: '컴패스 (10")', year: '14~16', price: 5, size: '10', can: 'O', extraCost: 2 },
+        { name: '컴패스 (10")', year: '17~', price: 5, size: '10', can: 'O', extraCost: 2 },
+        { name: '레니게이드', year: '15~', price: 5, size: '9', can: 'O', extraCost: 2 },
+        { name: '체로키 (10")', year: '15~', price: 5, size: '10', can: 'O', extraCost: 2 },
+        { name: '그랜드체로키 (구형/10")', year: '04~07', price: 5, size: '10', can: 'O', extraCost: 2 },
+        { name: '그랜드체로키 (9")', year: '11~13', price: 5, size: '9', can: 'O', extraCost: 2 },
+        { name: '그랜드체로키 (9")', year: '14~18', price: 5, size: '9', can: 'O', extraCost: 2 },
+        { name: '랭글러 (10")', year: '11~14', price: 10, size: '10', can: 'O', extraCost: 2 },
+        { name: '랭글러 (10")', year: '15~16', price: 10, size: '10', can: 'O', extraCost: 2 },
+        { name: '랭글러 (9")', year: '18~', price: 5, size: '9', can: 'O', extraCost: 2 },
+      ],
+      toyota: [
+        { name: 'RAV4 (9") 3세대', year: '05~13', price: 5, size: '9', can: 'O' },
+        { name: 'RAV4 (10") 4세대, 5세대', year: '13/18,18/20', price: 5, size: '10', can: 'O' },
+        { name: 'RAV4 (12.3") 5.5세대', year: '22~', price: 5, size: '10', can: 'O' },
+        { name: '캠리 6세대', year: '06~11', price: 5, size: '9', can: 'X' },
+        { name: '캠리 7세대 (10")', year: '12~14', price: 5, size: '10', can: 'O' },
+        { name: '캠리 (10") 7.5세대', year: '14~17', price: 5, size: '10', can: 'O' },
+        { name: '캠리 (10") 8세대', year: '21~24', price: 5, size: '10', can: 'O' },
+        { name: '시에나', year: '10~14', price: 5, size: '9', can: 'X' },
+        { name: '시에나', year: '16~18', price: 5, size: '9', can: 'O' },
+        { name: '프리우스3', year: '10', price: 5, size: '9', can: 'X' },
+        { name: '프리우스V', year: '13+', price: 5, size: '9', can: 'X' },
+        { name: '프리우스4', year: '16~', price: 5, size: '9', can: 'O' },
+        { name: '프리우스C', year: '12~14', price: 5, size: '9', can: 'O' },
+        { name: '프리우스C', year: '2018', price: 5, size: '9', can: 'X' },
+        { name: '벤자', year: '11', price: 5, size: '9', can: 'O' }
+      ],
+      honda: [
+        { name: 'CR-V 2세대', year: '01~06', price: 5, size: '9', can: 'X' },
+        { name: 'CR-V 3세대', year: '08~11', price: 5, size: '9', can: 'X' },
+        { name: 'CR-V 4세대', year: '12~16', price: 5, size: '9', can: 'O' },
+        { name: 'CR-V 5세대 (9",10",12.3")', year: '17~', price: 5, size: '9', can: 'O' },
+        { name: '시빅 (10")', year: '07~11', price: 5, size: '10', can: 'X' },
+        { name: '시빅', year: '12~14', price: 5, size: '9', can: 'O' },
+        { name: '시빅', year: '14~', price: 5, size: '9', can: 'O' },
+        { name: '어코드 8세대 (10")', year: '08~13', price: 10, size: '10', can: '전용배선' },
+        { name: '어코드 9세대 (10")', year: '12~18', price: 5, size: '10', can: 'O' },
+        { name: '파일럿 (10")', year: '15~23', price: 7, size: '10', can: 'O' }
+      ]
+    };
+
+    var state = {
+      category: 'general',
+      naviSpec: '순정오디오',
+      maker: 'hyundai',
+      trimPrice: 3.5,
+      isTruck: false,
+      isVan: false,
+      forceCan: false,
+      extraCost: 0,
+      rearPriceOverride: 0,
+      aroundPriceOverride: 0,
+      trimCan: '',
+      mountSize: '9',
+      screenFilter: 'base',
+      selectedGeneralId: 'aplus',
+      specialTrim: 'normal',
+      selectedSpecialId: 'sp_alpha_12',
+      payType: 'cash',
+      remoteMaker: 'hk',
+      selectedRemoteId: 'mikey3'
+    };
+
+    var generalModels = [
+      { id: 'aplus', group: 'base', only9: false, name9: '카나로 A플러스 9인치', name10: '카나로 A플러스 10인치', price9: 38, price10: 39,
+        specs9: ['무선 카플레이 · 안드로이드 오토 전용', '1년 무상 AS 보증'],
+        specs10: ['무선 카플레이 · 안드로이드 오토 전용', '1년 무상 AS 보증'] },
+      { id: 'q', group: 'base', only9: false, name9: '카나로 Q 9인치', name10: '카나로 Q 10인치', price9: 49, price10: 50,
+        specs9: ['안드로이드 10 (5:5 분할화면 지원)', 'CPU : 8581 1.6 8코어', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'],
+        specs10: ['안드로이드 10 (5:5 분할화면 지원)', 'CPU : 8581 1.6 8코어', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'] },
+      { id: 'xplus', group: 'base', only9: true, name9: '카나로 X플러스 9인치 (9인치 전용)', name10: '카나로 X플러스 9인치', price9: 52, price10: 52,
+        specs9: ['안드로이드 12 (3:7 / 5:5 / 7:3 분할화면)', 'CPU : FYT 7862S 2.0 8코어', '램 4GB / 저장용량 64GB · 9인치만 가능', '1년 무상 AS 보증'],
+        specs10: ['안드로이드 12 (3:7 / 5:5 / 7:3 분할화면)', 'CPU : FYT 7862S 2.0 8코어', '램 4GB / 저장용량 64GB · 9인치만 가능', '1년 무상 AS 보증'] },
+      { id: 'alpha_base', group: 'base', only9: false, name9: '카나로 알파 9인치', name10: '카나로 알파 10인치', price9: 58, price10: 59,
+        specs9: ['안드로이드 13 (3:7 / 5:5 / 7:3 분할화면 · 3분할 지원)', 'CPU : FYT 7870 2.7 8코어', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'],
+        specs10: ['안드로이드 13 (3:7 / 5:5 / 7:3 분할화면 · 3분할 지원)', 'CPU : FYT 7870 2.7 8코어', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'] },
+      { id: 'alphapro_base', group: 'base', only9: false, name9: '카나로 알파프로 9.5인치', name10: '카나로 알파프로 10.36인치', price9: 77, price10: 78,
+        specs9: ['안드로이드 13 (3:7 / 5:5 / 7:3 분할화면 · 3분할 지원)', 'CPU : FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 버전 · 사운드칩셋 상승', '램 8GB / 저장용량 128GB', '1년 무상 AS 보증'],
+        specs10: ['안드로이드 13 (3:7 / 5:5 / 7:3 분할화면 · 3분할 지원)', 'CPU : FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 버전 · 사운드칩셋 상승', '램 8GB / 저장용량 128GB', '1년 무상 AS 보증'] },
+      { id: 'dudu7_base_6', group: 'base', only9: false, name9: '카나로 DUDU7 9.5인치 (6G/64G)', name10: '카나로 DUDU7 10.36인치 (6G/64G)', price9: 92, price10: 92,
+        specs9: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 6GB / 저장용량 64GB', '2년 무상 AS 보증'],
+        specs10: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 6GB / 저장용량 64GB', '2년 무상 AS 보증'] },
+      { id: 'dudu7_base_8', group: 'base', only9: false, name9: '카나로 DUDU7 9.5인치 (8G/128G)', name10: '카나로 DUDU7 10.36인치 (8G/128G)', price9: 105, price10: 105,
+        specs9: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 8GB / 저장용량 128GB', '2년 무상 AS 보증'],
+        specs10: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 8GB / 저장용량 128GB', '2년 무상 AS 보증'] },
+      { id: 'alpha_12', group: '12.3', only9: false, name9: '카나로 알파 12.3인치', name10: '카나로 알파 12.3인치', price9: 65, price10: 65,
+        specs9: ['안드로이드 13 (3:7 / 5:5 / 7:3 분할화면 · 3분할 지원)', 'CPU : FYT 7870 2.7 8코어', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'],
+        specs10: ['안드로이드 13 (3:7 / 5:5 / 7:3 분할화면 · 3분할 지원)', 'CPU : FYT 7870 2.7 8코어', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'] },
+      { id: 'alphapro_12', group: '12.3', only9: false, name9: '카나로 알파프로 12.3인치', name10: '카나로 알파프로 12.3인치', price9: 83, price10: 83,
+        specs9: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도 · 3분할 지원', '블루투스 버전 · 사운드칩셋 상승', '램 8GB / 저장용량 128GB', '1년 무상 AS 보증'],
+        specs10: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도 · 3분할 지원', '블루투스 버전 · 사운드칩셋 상승', '램 8GB / 저장용량 128GB', '1년 무상 AS 보증'] },
+      { id: 'dudu7_12', group: '12.3', only9: false, name9: '카나로 DUDU7 12.3인치', name10: '카나로 DUDU7 12.3인치', price9: 113, price10: 113,
+        specs9: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 8GB / 저장용량 128GB', '2년 무상 AS 보증'],
+        specs10: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 8GB / 저장용량 128GB', '2년 무상 AS 보증'] },
+      { id: 'alpha_13', group: '13.3', only9: false, name9: '카나로 알파 13.3인치', name10: '카나로 알파 13.3인치', price9: 67, price10: 67,
+        specs9: ['안드로이드 13 (3:7 / 5:5 / 7:3 분할화면 · 3분할 지원)', 'CPU : FYT 7870 2.7 8코어', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'],
+        specs10: ['안드로이드 13 (3:7 / 5:5 / 7:3 분할화면 · 3분할 지원)', 'CPU : FYT 7870 2.7 8코어', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'] },
+      { id: 'alphapro_13', group: '13.3', only9: false, name9: '카나로 알파프로 13.3인치', name10: '카나로 알파프로 13.3인치', price9: 86, price10: 86,
+        specs9: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도 · 3분할 지원', '블루투스 버전 · 사운드칩셋 상승', '램 8GB / 저장용량 128GB', '1년 무상 AS 보증'],
+        specs10: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도 · 3분할 지원', '블루투스 버전 · 사운드칩셋 상승', '램 8GB / 저장용량 128GB', '1년 무상 AS 보증'] },
+      { id: 'dudu7_13_8', group: '13.3', only9: false, name9: '카나로 DUDU7 13.3 / 14.6인치 (8G/128G)', name10: '카나로 DUDU7 13.3 / 14.6인치 (8G/128G)', price9: 113, price10: 113,
+        specs9: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 8GB / 저장용량 128GB', '2년 무상 AS 보증'],
+        specs10: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 8GB / 저장용량 128GB', '2년 무상 AS 보증'] },
+      { id: 'dudu7_13_12', group: '13.3', only9: false, name9: '카나로 DUDU7 13.3 / 14.6인치 (12G/256G)', name10: '카나로 DUDU7 13.3 / 14.6인치 (12G/256G)', price9: 123, price10: 123,
+        specs9: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 12GB / 저장용량 256GB', '2년 무상 AS 보증'],
+        specs10: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 화면 가능', '램 12GB / 저장용량 256GB', '2년 무상 AS 보증'] }
+    ];
+
+    var specialModels = [
+      { id: 'sp_alpha_12', name: '카나로 알파 12.3인치', normalPrice: 82, fullPrice: 108, specs: ['안드로이드 13 · FYT 7870 2.7 8코어 · 3분할 지원', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'] },
+      { id: 'sp_alphapro_12', name: '카나로 알파프로 12.3인치', normalPrice: 100, fullPrice: 126, specs: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K · 3분할 지원', '램 8GB / 저장용량 128GB', '1년 무상 AS 보증'] },
+      { id: 'sp_dudu7_12', name: 'DUDU7 12.3인치', normalPrice: 129, fullPrice: 155, specs: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 가능', '램 8GB / 저장용량 128GB', '2년 무상 AS 보증'] },
+      { id: 'sp_alpha_13', name: '카나로 알파 13.3인치', normalPrice: 85, fullPrice: 111, specs: ['안드로이드 13 · FYT 7870 2.7 8코어 · 3분할 지원', '램 4GB / 저장용량 64GB', '1년 무상 AS 보증'] },
+      { id: 'sp_alphapro_13', name: '카나로 알파프로 13.3인치', normalPrice: 103, fullPrice: 129, specs: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K · 3분할 지원', '램 8GB / 저장용량 128GB', '1년 무상 AS 보증'] },
+      { id: 'sp_dudu7_13', name: 'DUDU7 13.3인치', normalPrice: 129, fullPrice: 155, specs: ['안드로이드 13 · FYT 7870 2.7 8코어 · 2K 해상도', '블루투스 · 사운드칩셋 상승 / 3분할 가능', '램 8GB / 저장용량 128GB', '2년 무상 AS 보증'] }
+    ];
+
+    var remoteModels = [
+      { id: 'mikey3', name: '마이키 프리미엄3', cashPrice: 24, cardPrice: 25, syCashPrice: 28, syCardPrice: 29, specs: ['순정 스마트키 원격시동 (장착비 포함)'] },
+      { id: 'mikey3_link', name: '마이키 프리미엄3 + 마이키링크 CAT1', cashPrice: 48, cardPrice: 50, syCashPrice: 52, syCardPrice: 54, specs: ['순정 스마트키 + 스마트폰 어플 원격시동 추가 (장착비 포함)', '월 통신료 2,750원 별도'] }
+    ];
+
+    function formatPhone(input) {
+      var nums = input.value.replace(/[^0-9]/g, '');
+      if (nums.length <= 3) input.value = nums;
+      else if (nums.length <= 7) input.value = nums.slice(0, 3) + '-' + nums.slice(3);
+      else input.value = nums.slice(0, 3) + '-' + nums.slice(3, 7) + '-' + nums.slice(7, 11);
+    }
+
+    function updateRemoteLinkOption() {
+      var wrap = document.getElementById('optRemoteLinkWrapper');
+      var chk = document.getElementById('optRemoteLink');
+      var titleEl = document.getElementById('optRemoteLinkTitle');
+      if (!wrap || !chk || !titleEl) return;
+
+      var isHkNavi = (state.maker === 'hyundai' || state.maker === 'kia') && state.naviSpec === '순정네비';
+      if (isHkNavi) {
+        if (state.maker === 'kia') {
+          titleEl.textContent = '[순정네비 전용] 유보(순정원격시동) 연동';
+        } else {
+          titleEl.textContent = '[순정네비 전용] 블루링크(순정원격시동) 연동';
+        }
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+        chk.checked = false;
+      }
+    }
+
+    function updateNaviLockUI() {
+      var btns = document.querySelectorAll('.navi-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var val = btns[i].getAttribute('data-val');
+        if (state.forceCan && val !== '순정네비') {
+          btns[i].disabled = true;
+          btns[i].style.opacity = '0.35';
+          btns[i].style.pointerEvents = 'none';
+        } else {
+          btns[i].disabled = false;
+          btns[i].style.opacity = '1';
+          btns[i].style.pointerEvents = 'auto';
+        }
+      }
+    }
+
+    function setNaviSpec(spec) {
+      if (state.forceCan && spec !== '순정네비') {
+        spec = '순정네비';
+      }
+      state.naviSpec = spec;
+      var btns = document.querySelectorAll('.navi-btn');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute('data-val') === spec) btns[i].classList.add('active');
+        else btns[i].classList.remove('active');
+      }
+      updateRemoteLinkOption();
+      renderGeneralModels();
+      renderSummary();
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      var list = ['general', 'special', 'remote'];
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        var btn = document.getElementById('cat-' + c);
+        var panel = document.getElementById('panel-' + c);
+        if (c === cat) {
+          btn.classList.add('active');
+          panel.classList.remove('hidden');
+          panel.style.display = 'flex';
+        } else {
+          btn.classList.remove('active');
+          panel.classList.add('hidden');
+        }
+      }
+      renderSummary();
+    }
+
+    function populateCarDropdown(maker) {
+      var sel = document.getElementById('carTrimSelect');
+      var list = carTrimDB[maker] || [];
+      var html = '';
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        var yearTxt = item.year ? ' (' + item.year + ')' : '';
+        var priceTxt = item.isSpecial ? ' - 전용 별도가격' : '';
+        html += '<option value="' + i + '">' + item.name + yearTxt + priceTxt + '</option>';
+      }
+      sel.innerHTML = html;
+      sel.selectedIndex = 0;
+      onSelectCarTrim(true);
+    }
+
+    function onSelectCarTrim(isInit) {
+      var sel = document.getElementById('carTrimSelect');
+      var idx = parseInt(sel.value, 10) || 0;
+      var list = carTrimDB[state.maker] || [];
+      var item = list[idx];
+      if (!item) return;
+
+      if (item.isSpecial) {
+        var cleanName = item.name.replace(' (전용 별도가격 탭 이동)', '');
+        document.getElementById('carModel').value = cleanName;
+
+        sel.selectedIndex = 0;
+        setCategory('special');
+        return;
+      }
+
+      state.trimPrice = item.price;
+      state.trimCan = item.can;
+      state.isTruck = !!item.isTruck;
+      state.isVan = !!item.isVan;
+      var makerMustCan = (state.maker === 'chevy' || state.maker === 'samsung' || state.maker === 'vw' || state.maker === 'jeep' || state.maker === 'toyota' || state.maker === 'honda');
+      state.forceCan = !!(makerMustCan || item.forceCan);
+      state.extraCost = item.extraCost || 0;
+      state.rearPriceOverride = item.rearPrice || 0;
+      state.aroundPriceOverride = item.aroundPrice || 0;
+      updateNaviLockUI();
+      if (state.forceCan) {
+        setNaviSpec('순정네비');
+      }
+      document.getElementById('optRearPriceLabel').textContent = '+' + getRearCameraPrice() + '만원';
+      document.getElementById('optAroundPriceLabel').textContent = '+' + getAroundViewPrice() + '만원';
+
+      if (item.name.indexOf('직접 선택 안함') === -1) {
+        document.getElementById('carModel').value = item.name;
+
+      } else if (!isInit) {
+        document.getElementById('carModel').value = '';
+        document.getElementById('carYear').value = '';
+      }
+
+      setMountSize(item.size);
+
+      var diff = getTrimSurcharge(item.price) + (item.extraCost || 0) + (item.isTruck ? 4 : 0);
+      var canLabel = item.can ? ' · 캔버스: ' + item.can : '';
+      var trimInfoEl = document.getElementById('autoTrimInfo');
+      var trimDiffEl = document.getElementById('autoTrimDiff');
+      if (trimInfoEl) trimInfoEl.textContent = '마감재 ' + item.price + '만원' + canLabel;
+      if (trimDiffEl) trimDiffEl.textContent = (diff >= 0 ? '+' : '') + diff + '만원';
+
+      renderGeneralModels();
+      renderSummary();
+    }
+
+    function setMaker(maker) {
+      state.maker = maker;
+      var names = {
+        hyundai: '현대', kia: '기아', chevy: '쉐보레', ssangyong: '쌍용',
+        samsung: '삼성', vw: '폭스바겐', jeep: '지프', toyota: '도요타', honda: '혼다'
+      };
+      document.getElementById('makerBadge').textContent = names[maker];
+
+      var btns = document.querySelectorAll('.btn-maker');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].id && btns[i].id.indexOf('maker-') === 0) {
+          btns[i].classList.remove('active');
+        }
+      }
+      document.getElementById('maker-' + maker).classList.add('active');
+
+      var mustCanMakers = (maker === 'chevy' || maker === 'samsung' || maker === 'vw' || maker === 'jeep' || maker === 'toyota' || maker === 'honda');
+      state.forceCan = mustCanMakers;
+      state.extraCost = 0;
+      state.rearPriceOverride = 0;
+      state.aroundPriceOverride = 0;
+      updateNaviLockUI();
+      if (mustCanMakers) {
+        setNaviSpec('순정네비');
+      } else {
+        setNaviSpec('순정오디오');
+      }
+
+      var infWrapper = document.getElementById('optInfinityWrapper');
+      var infCheckbox = document.getElementById('optInfinity');
+      if (maker === 'ssangyong') {
+        infWrapper.classList.remove('hidden');
+        syncRemoteMaker('ssangyong');
+      } else {
+        infWrapper.classList.add('hidden');
+        infCheckbox.checked = false;
+        syncRemoteMaker('hk');
+      }
+
+      document.getElementById('optRearPriceLabel').textContent = '+' + getRearCameraPrice() + '만원';
+      document.getElementById('optAroundPriceLabel').textContent = '+' + getAroundViewPrice() + '만원';
+
+      updateRemoteLinkOption();
+      populateCarDropdown(maker);
+    }
+
+    function setMountSize(size) {
+      state.mountSize = size;
+      document.getElementById('mount-9').classList.toggle('active', size === '9');
+      document.getElementById('mount-10').classList.toggle('active', size === '10');
+      // 10인치 장착 차량으로 전환 시 9인치 전용(X플러스) 선택되어 있으면 알파로 자동 변경
+      if (size === '10' && state.selectedGeneralId === 'xplus') {
+        state.selectedGeneralId = 'alpha_base';
+      }
+      renderGeneralModels();
+      renderSummary();
+    }
+
+    function setScreenFilter(group) {
+      state.screenFilter = group;
+      var groups = ['base', '12.3', '13.3'];
+      for (var i = 0; i < groups.length; i++) {
+        document.getElementById('scr-' + groups[i]).classList.toggle('active', groups[i] === group);
+      }
+      for (var j = 0; j < generalModels.length; j++) {
+        if (generalModels[j].group === group) {
+          state.selectedGeneralId = generalModels[j].id;
+          break;
+        }
+      }
+      renderGeneralModels();
+      renderSummary();
+    }
+
+    function getTrimSurcharge(price) {
+      if (price <= 3.5) return 0;
+      if (price === 5) return 2;
+      return Math.round((price - 3.5) * 10) / 10;
+    }
+
+    function getConditionSurcharge() {
+      var extra = getTrimSurcharge(state.trimPrice) + (state.extraCost || 0);
+      if (state.isTruck) extra += 4;
+      if (state.naviSpec === '순정네비') extra += 6;
+      if (state.maker === 'toyota' || state.maker === 'honda') extra += 2;
+      if (state.maker === 'vw') extra += 3;
+      return extra;
+    }
+
+    function getRearCameraPrice() {
+      if (state.rearPriceOverride) return state.rearPriceOverride;
+      if (state.isTruck) return 13;
+      if (state.isVan) return 12;
+      if (state.maker === 'toyota' || state.maker === 'honda') return 12;
+      if (state.maker === 'vw') return 13;
+      return 10;
+    }
+
+    function getAroundViewPrice() {
+      if (state.aroundPriceOverride) return state.aroundPriceOverride;
+      if (state.isTruck) return 80;
+      if (state.isVan) return 75;
+      if (state.maker === 'toyota' || state.maker === 'honda' || state.maker === 'vw' || state.maker === 'jeep') return 75;
+      return 70;
+    }
+
+    function formatManwon(val) {
+      return Number.isInteger(val) ? val.toString() : val.toFixed(1);
+    }
+
+    function renderGeneralModels() {
+      var container = document.getElementById('generalModelList');
+      var surcharge = getConditionSurcharge();
+      var html = '';
+      for (var i = 0; i < generalModels.length; i++) {
+        var m = generalModels[i];
+        if (m.group !== state.screenFilter) continue;
+        // X플러스는 9인치만 가능하므로 10인치 장착 차량 선택 시 숨김 처리
+        if (m.only9 && state.mountSize === '10') continue;
+
+        var basePrice = state.mountSize === '9' ? m.price9 : m.price10;
+        var finalPrice = basePrice + surcharge;
+        var modelName = state.mountSize === '9' ? m.name9 : m.name10;
+        var specs = state.mountSize === '9' ? m.specs9 : m.specs10;
+        var selected = state.selectedGeneralId === m.id;
+        var specHtml = '';
+        for (var k = 0; k < specs.length; k++) {
+          specHtml += '<li>· ' + specs[k] + '</li>';
+        }
+        html += '<div class="model-card ' + (selected ? 'active' : '') + '" onclick="selectGeneralModel(\'' + m.id + '\')">' +
+          '<div class="model-top"><div class="model-name">' + modelName + '</div><div class="model-price">' + formatManwon(finalPrice) + '만원</div></div>' +
+          '<ul class="model-specs">' + specHtml + '</ul></div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function selectGeneralModel(id) {
+      state.selectedGeneralId = id;
+      renderGeneralModels();
+      renderSummary();
+    }
+
+    function setSpecialTrim(trim) {
+      state.specialTrim = trim;
+      document.getElementById('sp-normal').classList.toggle('active', trim === 'normal');
+      document.getElementById('sp-full').classList.toggle('active', trim === 'full');
+      renderSpecialModels();
+      renderSummary();
+    }
+
+    function renderSpecialModels() {
+      var container = document.getElementById('specialModelList');
+      var html = '';
+      for (var i = 0; i < specialModels.length; i++) {
+        var m = specialModels[i];
+        var price = state.specialTrim === 'normal' ? m.normalPrice : m.fullPrice;
+        var selected = state.selectedSpecialId === m.id;
+        var specHtml = '';
+        for (var k = 0; k < m.specs.length; k++) {
+          specHtml += '<li>· ' + m.specs[k] + '</li>';
+        }
+        html += '<div class="model-card ' + (selected ? 'active' : '') + '" onclick="selectSpecialModel(\'' + m.id + '\')">' +
+          '<div class="model-top"><div class="model-name">' + m.name + '</div><div class="model-price">' + price + '만원</div></div>' +
+          '<ul class="model-specs">' + specHtml + '</ul></div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function selectSpecialModel(id) {
+      state.selectedSpecialId = id;
+      renderSpecialModels();
+      renderSummary();
+    }
+
+    function getRemoteModelPrice(m) {
+      if (state.remoteMaker === 'ssangyong') {
+        return state.payType === 'cash' ? m.syCashPrice : m.syCardPrice;
+      }
+      return state.payType === 'cash' ? m.cashPrice : m.cardPrice;
+    }
+
+    function syncRemoteMaker(rmaker) {
+      state.remoteMaker = rmaker;
+      var hkBtn = document.getElementById('rmaker-hk');
+      var syBtn = document.getElementById('rmaker-ssangyong');
+      if (hkBtn) hkBtn.classList.toggle('active', rmaker === 'hk');
+      if (syBtn) syBtn.classList.toggle('active', rmaker === 'ssangyong');
+      renderRemoteModels();
+    }
+
+    function setRemoteMaker(rmaker) {
+      syncRemoteMaker(rmaker);
+      renderSummary();
+    }
+
+    function setPayType(type) {
+      state.payType = type;
+      document.getElementById('pay-cash').classList.toggle('active', type === 'cash');
+      document.getElementById('pay-card').classList.toggle('active', type === 'card');
+      renderRemoteModels();
+      renderSummary();
+    }
+
+    function renderRemoteModels() {
+      var container = document.getElementById('remoteModelList');
+      var html = '';
+      for (var i = 0; i < remoteModels.length; i++) {
+        var m = remoteModels[i];
+        var price = getRemoteModelPrice(m);
+        var selected = state.selectedRemoteId === m.id;
+        var specHtml = '';
+        for (var k = 0; k < m.specs.length; k++) {
+          specHtml += '<li>· ' + m.specs[k] + '</li>';
+        }
+        html += '<div class="model-card ' + (selected ? 'active' : '') + '" onclick="selectRemoteModel(\'' + m.id + '\')">' +
+          '<div class="model-top"><div class="model-name">' + m.name + '</div><div class="model-price">' + price + '만원</div></div>' +
+          '<ul class="model-specs">' + specHtml + '</ul></div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function selectRemoteModel(id) {
+      state.selectedRemoteId = id;
+      renderRemoteModels();
+      renderSummary();
+    }
+
+    function renderSummary() {
+      var name = document.getElementById('customerName').value.trim();
+      var phone = document.getElementById('customerPhone').value.trim();
+      var carModel = document.getElementById('carModel').value.trim();
+      var carYear = document.getElementById('carYear').value.trim();
+      var extraMemoEl = document.getElementById('extraMemo');
+      var extraAmountEl = document.getElementById('extraAmount');
+      var extraMemo = extraMemoEl ? extraMemoEl.value.trim() : '';
+      var extraVal = extraAmountEl ? (parseFloat(extraAmountEl.value) || 0) : 0;
+
+      var totalManwon = 0;
+      var lines = [];
+
+      lines.push('■ [봉브로스 시공 견적 안내]');
+      if (name || phone) {
+        var customerParts = [];
+        if (name) customerParts.push(name + ' 님');
+        if (phone) customerParts.push(phone);
+        lines.push('· 예약자: ' + customerParts.join(' / '));
+      }
+
+      var carParts = [];
+      if (carModel) carParts.push(carModel);
+      if (carYear) carParts.push(carYear);
+      carParts.push(state.naviSpec);
+      lines.push('· 차량정보: ' + carParts.join(' / '));
+      lines.push('--------------------------------');
+
+      if (state.category === 'general') {
+        var m = generalModels[0];
+        for (var i = 0; i < generalModels.length; i++) {
+          if (generalModels[i].id === state.selectedGeneralId) { m = generalModels[i]; break; }
+        }
+        var effectiveSize = m.only9 ? '9' : state.mountSize;
+        var basePrice = effectiveSize === '9' ? m.price9 : m.price10;
+        var surcharge = getConditionSurcharge();
+        var unitPrice = basePrice + surcharge;
+        var modelName = effectiveSize === '9' ? m.name9 : m.name10;
+        var specs = effectiveSize === '9' ? m.specs9 : m.specs10;
+
+        totalManwon += unitPrice;
+        lines.push('▶ 선택기종: ' + modelName);
+        for (var k = 0; k < specs.length; k++) lines.push('  - ' + specs[k]);
+        lines.push('  - 기본 시공비(전용 마감재·배선 포함): ' + formatManwon(unitPrice) + '만원');
+
+        if (document.getElementById('optRear').checked) {
+          var rp = getRearCameraPrice();
+          totalManwon += rp;
+          lines.push('▶ 추가옵션: AHD 후방카메라 추가/교체 (+' + rp + '만원)');
+        }
+        if (document.getElementById('optCooler').checked) {
+          totalManwon += 6;
+          lines.push('▶ 추가옵션: 녹투아 사제 쿨러 교체 (+6만원)');
+        }
+        if (document.getElementById('optAround').checked) {
+          var ap = getAroundViewPrice();
+          totalManwon += ap;
+          lines.push('▶ 추가옵션: 360 3D 어라운드뷰 시공 (+' + ap + '만원)');
+        }
+        if (state.maker === 'ssangyong' && document.getElementById('optInfinity').checked) {
+          totalManwon += 15;
+          lines.push('▶ 추가옵션: 인피니티 오디오 자출 작업 (+15만원)');
+        }
+        if ((state.maker === 'hyundai' || state.maker === 'kia') && state.naviSpec === '순정네비' && document.getElementById('optRemoteLink').checked) {
+          var rlName = state.maker === 'kia' ? '유보(순정원격시동) 연동' : '블루링크(순정원격시동) 연동';
+          totalManwon += 15;
+          lines.push('▶ 추가옵션: ' + rlName + ' (+15만원)');
+        }
+      } else if (state.category === 'special') {
+        var sm = specialModels[0];
+        for (var i = 0; i < specialModels.length; i++) {
+          if (specialModels[i].id === state.selectedSpecialId) { sm = specialModels[i]; break; }
+        }
+        var unitPrice = state.specialTrim === 'normal' ? sm.normalPrice : sm.fullPrice;
+        var trimText = state.specialTrim === 'normal' ? '일반형 차량' : '블루링크·UVO / 풀옵션 차량';
+
+        totalManwon += unitPrice;
+        lines.push('▶ 전용기종: ' + sm.name + ' (' + trimText + ')');
+        for (var k = 0; k < sm.specs.length; k++) lines.push('  - ' + sm.specs[k]);
+        lines.push('  - 시공 금액: ' + unitPrice + '만원');
+        lines.push('  ※ 작업시간 3~4시간 소요 / 국내인증 카나로 정품');
+
+        if (document.getElementById('spOptRear') && document.getElementById('spOptRear').checked) {
+          totalManwon += 12;
+          lines.push('▶ 추가옵션: AHD 후방카메라 추가/교체 (+12만원)');
+        }
+        if (document.getElementById('spOptCooler') && document.getElementById('spOptCooler').checked) {
+          totalManwon += 6;
+          lines.push('▶ 추가옵션: 녹투아 사제 쿨러 교체 (+6만원)');
+        }
+        if (document.getElementById('spOptAround') && document.getElementById('spOptAround').checked) {
+          totalManwon += 75;
+          lines.push('▶ 추가옵션: 360 3D 어라운드뷰 시공 (+75만원)');
+        }
+      } else if (state.category === 'remote') {
+        var rm = remoteModels[0];
+        for (var i = 0; i < remoteModels.length; i++) {
+          if (remoteModels[i].id === state.selectedRemoteId) { rm = remoteModels[i]; break; }
+        }
+        var unitPrice = getRemoteModelPrice(rm);
+        var payText = state.payType === 'cash' ? '현금가' : '카드가';
+        var rmakerText = state.remoteMaker === 'ssangyong' ? '쌍용' : '현대·기아';
+
+        totalManwon += unitPrice;
+        lines.push('▶ 원격시동: ' + rm.name + ' (' + rmakerText + ' · ' + payText + ')');
+        for (var k = 0; k < rm.specs.length; k++) lines.push('  - ' + rm.specs[k]);
+        lines.push('  - 장착비 포함 금액: ' + unitPrice + '만원');
+      }
+
+      if (extraVal !== 0) {
+        totalManwon += extraVal;
+        var sign = extraVal > 0 ? '+' : '';
+        var memoLabel = extraMemo ? extraMemo : '기타 금액 조정';
+        lines.push('▶ ' + memoLabel + ': ' + sign + formatManwon(extraVal) + '만원');
+      }
+
+      var wonTotal = Math.round(totalManwon * 10000);
+      var depositManwon = totalManwon > 80 ? 20 : 10;
+      if (state.category === 'remote') {
+        depositManwon = (state.selectedRemoteId === 'mikey3_link') ? 10 : 5;
+      }
+      var depositWon = depositManwon * 10000;
+      var balanceWon = Math.max(0, wonTotal - depositWon);
+      var cardBalanceWon = Math.round(balanceWon * 1.05);
+
+      lines.push('--------------------------------');
+      if (state.category === 'general' || state.category === 'special') {
+        lines.push('★ 총 시공 견적 합계 : ' + formatManwon(totalManwon) + '만원 (' + wonTotal.toLocaleString() + '원)');
+        lines.push('  · 예약금 ' + depositManwon + '만원 선입금');
+        lines.push('     작업 후 잔금: ' + balanceWon.toLocaleString() + '원');
+        lines.push('  ※ 카드결제 시 잔금 5% 추가: ' + cardBalanceWon.toLocaleString() + '원');
+      } else {
+        lines.push('★ 총 시공 견적 합계 : ' + formatManwon(totalManwon) + '만원 (' + wonTotal.toLocaleString() + '원)');
+        lines.push('  · 예약금 ' + depositManwon + '만원 선입금');
+        lines.push('     작업 후 잔금: ' + balanceWon.toLocaleString() + '원');
+      }
+      lines.push('');
+      lines.push('· 예약금 입금계좌 :');
+      lines.push('신한 110458931698 최천봉');
+      lines.push('');
+      lines.push('📍 봉브로스 (수원시 영통구 신원로 263-6 1층)');
+      lines.push('📞 문의 및 예약: 010-5771-1287');
+
+      document.getElementById('quotePreview').textContent = lines.join('\n');
+      document.getElementById('totalPriceDisplay').textContent = wonTotal.toLocaleString() + '원';
+    }
+
+    function toggleSpecialAroundView() {
+      var aroundEl = document.getElementById('spOptAround');
+      var rearEl = document.getElementById('spOptRear');
+      var rearRow = document.getElementById('spOptRearRow');
+      if (!aroundEl || !rearEl || !rearRow) return;
+      if (aroundEl.checked) {
+        rearEl.checked = false;
+        rearEl.disabled = true;
+        rearRow.classList.add('disabled-opt');
+      } else {
+        rearEl.disabled = false;
+        rearRow.classList.remove('disabled-opt');
+      }
+      renderSummary();
+    }
+
+    function toggleAroundView() {
+      var aroundChecked = document.getElementById('optAround').checked;
+      var rearCheckbox = document.getElementById('optRear');
+      var rearRow = document.getElementById('optRearRow');
+      if (aroundChecked) {
+        rearCheckbox.checked = false;
+        rearCheckbox.disabled = true;
+        rearRow.classList.add('disabled-opt');
+      } else {
+        rearCheckbox.disabled = false;
+        rearRow.classList.remove('disabled-opt');
+      }
+      renderSummary();
+    }
+
+    function sendSms() {
+      var text = document.getElementById('quotePreview').textContent;
+      var phone = '01057711287';
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      var sep = isIOS ? '&' : '?';
+      window.location.href = 'sms:' + phone + sep + 'body=' + encodeURIComponent(text);
+    }
+
+    function copyQuote() {
+      var text = document.getElementById('quotePreview').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(function() { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast();
+    }
+
+    function showToast() {
+      var toast = document.getElementById('toast');
+      toast.style.opacity = '1';
+      setTimeout(function() { toast.style.opacity = '0'; }, 2000);
+    }
+
+    function resetAll() {
+      document.getElementById('customerName').value = '';
+      document.getElementById('customerPhone').value = '';
+      document.getElementById('carModel').value = '';
+      document.getElementById('carYear').value = '';
+      if (document.getElementById('extraMemo')) document.getElementById('extraMemo').value = '';
+      if (document.getElementById('extraAmount')) document.getElementById('extraAmount').value = '';
+      document.getElementById('optRear').checked = false;
+      document.getElementById('optCooler').checked = false;
+      document.getElementById('optAround').checked = false;
+      toggleAroundView();
+      document.getElementById('optInfinity').checked = false;
+      if (document.getElementById('optRemoteLink')) document.getElementById('optRemoteLink').checked = false;
+      if (document.getElementById('spOptRear')) document.getElementById('spOptRear').checked = false;
+      if (document.getElementById('spOptCooler')) document.getElementById('spOptCooler').checked = false;
+      if (document.getElementById('spOptAround')) {
+        document.getElementById('spOptAround').checked = false;
+        toggleSpecialAroundView();
+      }
+
+      state.selectedGeneralId = 'aplus';
+      state.selectedSpecialId = 'sp_alpha_12';
+      state.selectedRemoteId = 'mikey3';
+      setCategory('general');
+      setScreenFilter('base');
+      setMaker('hyundai');
+    }
+
+    setMaker('hyundai');
+    renderSpecialModels();
+    renderRemoteModels();
+    renderSummary();
+  </script>
+</body>
+</html>
